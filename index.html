@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مدّ الإعلامية — صوت الوعي النهري</title>
+<meta name="claude:search" content="موقع معرض أعمال لشركة إعلامية سودانية. صفحة واحدة تتحرك مع التمرير: مشهد فجر على النيل بنخيل وأهرام مروي، ثم سلاسل الإنتاج بليل، ثم معرض ثلاثة فيديوهات تُشغَّل بالضغط، وختام بغروب. هوية بألوان الرمل والذهبي وزخرفة مثلثات.">
+<meta name="description" content="مدّ الإعلامية: تقارير وتحقيقات مرئية. معرض أعمالنا.">
+<meta name="theme-color" content="#EBDDBC">
+<meta property="og:type" content="website">
+<meta property="og:title" content="مدّ الإعلامية — صوت الوعي النهري">
+<meta property="og:description" content="تقارير وتحقيقات مرئية بالعربية تُبنى على الوثيقة والمقطع الحقيقي.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314171C'/%3E%3Cpath d='M10 40Q24 18 40 30Q46 14 52 8Q50 26 56 34Q40 50 10 40Z' fill='%23F5B83D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Reem+Kufi:wght@600;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#EBDDBC; --ochre:#C9892B; --terra:#A8452C; --nile:#1F5F5B; --palm:#2E4A2C;
+  --night:#0F1C26; --ink:#14171C; --gold:#F5B83D; --cream:#F1E9D6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--night);color:var(--cream);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;line-height:1.9;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-family:Cairo,"IBM Plex Sans Arabic",sans-serif}
+a{color:inherit;text-decoration:none}
+svg{display:block}
+.sticky-wrap{position:relative}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden}
+
+/* شريط زخرفة سوداني (مثلثات) */
+.band{height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16'%3E%3Cpath d='M0 16L10 0L20 16Z' fill='%23A8452C'/%3E%3Cpath d='M20 16L30 0L40 16Z' fill='%231F5F5B'/%3E%3Cpath d='M10 16L20 5L30 16Z' fill='%23F5B83D'/%3E%3C/svg%3E") repeat-x;position:relative;z-index:5}
+
+.top{position:fixed;inset:0 0 auto 0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;mix-blend-mode:difference;color:#fff;pointer-events:none}
+.top a{pointer-events:auto;font-size:14px}
+.top nav{display:flex;gap:26px}
+.tab{position:fixed;left:0;top:42%;z-index:30;background:var(--gold);color:#14171C;writing-mode:vertical-rl;transform:rotate(180deg);padding:16px 8px;font-family:Cairo,sans-serif;font-weight:800;font-size:13px;border-radius:0 3px 3px 0}
+
+/* 1) الواجهة */
+.hero{height:100vh;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;background:linear-gradient(var(--sand),#F4EAD0 70%);color:var(--ink)}
+.hero .logo{width:min(280px,54vw);filter:brightness(0) opacity(.88);display:block;margin:0 auto}
+.hero>div:first-child{position:relative;z-index:2;transform:translateY(-6vh)}
+.hero h1{font-weight:900;font-size:clamp(38px,7vw,100px);line-height:1.15;margin-top:18px}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--gold) 62% 92%,transparent 92%)}
+.hero .ground{position:absolute;inset-inline:0;bottom:0;height:14vh;min-height:90px;background:#D8BE86;z-index:1}
+.hero .palms{position:absolute;inset-inline:0;bottom:calc(14vh - 6px);height:34vh;pointer-events:none;color:var(--palm)}
+.hero .palms svg{position:absolute;bottom:0;height:100%;width:auto}
+.hero .sub{position:absolute;bottom:3.4vh;inset-inline:0;font-size:13px;color:#4a3e24;z-index:2}
+
+/* 2) المشهد يتّسع (فجر على النيل) */
+.expand{height:260vh}
+.expand .stage{background:var(--sand)}
+.scene{position:absolute;inset:0;clip-path:inset(18% 38% 18% 38% round 6px);will-change:clip-path}
+.scene svg{width:100%;height:100%}
+.expand .cap{position:absolute;inset:0;display:grid;place-items:center;text-align:center;pointer-events:none;z-index:2}
+.expand .cap h2{font-size:clamp(34px,7vw,100px);font-weight:900;line-height:1.2;color:#14171C}
+.expand .after{position:absolute;inset-inline:0;bottom:9vh;text-align:center;color:#fff;opacity:0;z-index:2;padding:0 5vw;text-shadow:0 2px 20px rgba(0,0,0,.55)}
+.expand .after b{display:block;font-family:Cairo,sans-serif;font-size:clamp(26px,5vw,64px);font-weight:900;line-height:1.3}
+.expand .after span{font-size:15px;opacity:.9}
+
+/* 3) السلاسل (ليل على مروي) */
+.series{height:300vh}
+.series .stage{display:grid;align-content:center;background:var(--night)}
+.series .bg{position:absolute;inset:0}
+.series .bg svg{width:100%;height:100%}
+.ghost{position:absolute;top:44%;right:0;transform:translate(0,-50%);font-family:Cairo,sans-serif;font-weight:900;font-size:clamp(160px,32vw,480px);line-height:1;color:rgba(241,233,214,.05);white-space:nowrap;will-change:transform}
+.series .rows{position:relative;width:min(1000px,90vw);margin:0 auto;top:-4vh}
+.series .k{color:var(--gold);font-size:14px;margin-bottom:18px}
+.row{display:grid;grid-template-columns:90px 1fr;align-items:baseline;gap:4px 22px;padding:22px 0;border-top:1px solid rgba(241,233,214,.16);opacity:.2;transform:translateY(22px);transition:opacity .45s,transform .45s}
+.row.on{opacity:1;transform:none}
+.row .n{font-family:Cairo,sans-serif;font-weight:900;font-size:42px;color:var(--gold);line-height:1}
+.row h3{font-size:clamp(30px,5vw,58px);font-weight:900;line-height:1.2}
+.row p{grid-column:2;color:#b7b2a2;max-width:540px;font-size:16px}
+
+/* 4) المعرض */
+.works{height:260vh}
+.works .stage{background:var(--sand);color:var(--ink)}
+.works .inner{position:absolute;inset:0;display:grid;place-items:center;padding:86px 4vw 40px}
+.works .head{position:absolute;top:80px;inset-inline:0;text-align:center}
+.works .head .k{color:var(--terra);font-size:14px;font-weight:500}
+.works .head h2{font-size:clamp(28px,4vw,50px);font-weight:900;line-height:1.3}
+.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;height:min(66vh,640px);margin-top:70px;width:min(900px,92vw)}
+.card{display:flex;flex-direction:column;min-width:0;height:100%}
+.vid{position:relative;aspect-ratio:9/16;height:calc(100% - 70px);margin-inline:auto;background:#000;cursor:pointer;border-radius:4px;overflow:hidden;box-shadow:0 12px 30px rgba(60,40,10,.25)}
+.vid video,.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vid .pl{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 55%,rgba(0,0,0,.5))}
+.vid .pl span{width:60px;height:60px;border-radius:50%;background:var(--gold);display:grid;place-items:center;transition:transform .2s}
+.vid:hover .pl span{transform:scale(1.1)}
+.vid .pl svg{width:24px;height:24px;fill:#14171C;margin-inline-end:-3px}
+.vid.on .pl,.vid.on img{display:none}
+.card .m{height:70px;text-align:center;padding-top:10px}
+.card .m small{color:var(--terra);font-size:12.5px}
+.card .m h3{font-size:19px;font-weight:800;line-height:1.4}
+.door{position:absolute;top:0;bottom:0;width:50.4%;background:#F7EFDA;z-index:3;will-change:transform;display:grid;align-content:center;padding:0 6vw;overflow:hidden}
+.door.r{right:0;border-left:2px solid var(--ochre)}
+.door.l{left:0;border-right:2px solid var(--ochre);text-align:left}
+.door b{font-family:Cairo,sans-serif;font-weight:900;font-size:clamp(28px,5vw,70px);line-height:1.2;color:#14171C;position:relative;z-index:1}
+.door small{font-size:13px;color:#7a6a45;margin-top:10px;position:relative;z-index:1}
+.door svg.pm{position:absolute;bottom:-4%;height:58%;width:auto;color:rgba(46,74,44,.18)}
+.door.r svg.pm{left:-4%}.door.l svg.pm{right:-4%}
+
+/* 5) الختام (غروب) */
+.close{height:100vh;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;background:#2a1a22}
+.close .bg{position:absolute;inset:0}.close .bg svg{width:100%;height:100%}
+.close .in{position:relative;z-index:1;padding:0 6vw;text-shadow:0 2px 24px rgba(0,0,0,.45)}
+.close h2{font-size:clamp(40px,8vw,112px);font-weight:900;line-height:1.15}
+.close h2 em{font-style:normal;color:var(--gold)}
+.close p{max-width:520px;margin:16px auto 0;color:#f3e6cf}
+.close img{width:120px;margin:28px auto 0;opacity:.95}
+footer{background:#0b0f14;color:#7c7a72;text-align:center;font-size:13.5px;padding:22px}
+
+
+.top.sc{background:rgba(20,23,28,.92);mix-blend-mode:normal;pointer-events:auto;padding:11px 4vw;backdrop-filter:blur(6px);color:#F1E9D6}
+.top{transition:background .25s}
+/* خط الأشياء الصغيرة: كوفي عريض */
+.top a,.tab,.series .k,.works .head .k,.card .m small,.hero .sub,.after span,.door small,.row p,footer{font-family:Cairo,sans-serif;font-weight:700}
+.top a{font-size:17px;letter-spacing:.02em}
+.series .k,.works .head .k{font-size:19px;letter-spacing:.04em}
+.card .m small{font-size:15px}
+.card .m h3{font-weight:900}
+.hero .sub{font-size:16px}
+.after span{font-size:19px}
+.door small{font-size:16px}
+.row p{font-size:18px;line-height:1.8;font-weight:600}
+.tab{font-size:15px}
+.close p{font-family:Cairo,sans-serif;font-weight:600;font-size:19px}
+footer{font-size:15px}
+
+/* الأزرار والعناوين */
+.cta{position:absolute;bottom:9.5vh;left:50%;transform:translateX(-50%);z-index:3;background:#14171C;color:#F1E9D6;font-family:"Reem Kufi",Cairo,sans-serif;font-weight:700;font-size:18px;padding:11px 34px;border-radius:3px;transition:background .2s,color .2s}
+.cta:hover{background:var(--gold);color:#14171C}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sec-h{margin-bottom:34px}
+.sec-h .kz{font-family:"Reem Kufi",Cairo,sans-serif;font-weight:700;font-size:19px;letter-spacing:.04em;color:var(--terra)}
+.sec-h h2{font-size:clamp(32px,5vw,60px);font-weight:900;line-height:1.25}
+.sec-h p{font-family:Cairo,sans-serif;font-weight:600;color:#6a5c3a;max-width:620px;margin-top:6px}
+.sec-h.light .kz{color:var(--gold)}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+
+/* كل الأعمال */
+.all{background:#F4EAD0;color:var(--ink);padding:110px 0 120px}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:34px}
+.chip{font-family:"Reem Kufi",Cairo,sans-serif;font-weight:700;font-size:17px;border:2px solid #14171C;background:transparent;color:#14171C;padding:6px 22px;border-radius:40px;cursor:pointer;transition:background .2s,color .2s}
+.chip:hover{background:rgba(20,23,28,.08)}
+.chip.on{background:#14171C;color:#F5B83D}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px}
+.wc{background:none;border:0;text-align:right;cursor:pointer;color:inherit;font:inherit;display:block;width:100%}
+.wc .th{position:relative;aspect-ratio:9/16;border-radius:5px;overflow:hidden;background:#000;box-shadow:0 10px 26px rgba(60,40,10,.22);transition:transform .25s,box-shadow .25s}
+.wc:hover .th{transform:translateY(-5px);box-shadow:0 18px 36px rgba(60,40,10,.3)}
+.wc .th img{width:100%;height:100%;object-fit:cover;display:block}
+.wc .th::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.6))}
+.wc .pb{position:absolute;z-index:2;inset:0;display:grid;place-items:center}
+.wc .pb span{width:52px;height:52px;border-radius:50%;background:var(--gold);display:grid;place-items:center;transition:transform .2s}
+.wc:hover .pb span{transform:scale(1.12)}
+.wc .pb svg{width:20px;height:20px;fill:#14171C;margin-inline-end:-2px}
+.wc .tg{position:absolute;z-index:2;bottom:10px;right:10px;background:rgba(20,23,28,.8);color:#F5B83D;font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:13px;padding:2px 10px;border-radius:3px}
+.wc .du{position:absolute;z-index:2;bottom:10px;left:10px;color:#fff;font-family:Cairo,sans-serif;font-weight:700;font-size:13px}
+.wc h3{font-size:18px;font-weight:900;line-height:1.45;margin-top:12px}
+.wc small{font-family:"Reem Kufi",Cairo,sans-serif;font-weight:700;font-size:14.5px;color:var(--terra)}
+
+/* منهجنا */
+.method{background:var(--night);padding:110px 0;position:relative;overflow:hidden}
+.method::before{content:"";position:absolute;inset-inline:0;top:0;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16'%3E%3Cpath d='M0 0L10 16L20 0Z' fill='%23A8452C'/%3E%3Cpath d='M20 0L30 16L40 0Z' fill='%231F5F5B'/%3E%3C/svg%3E") repeat-x;opacity:.8}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0;border-top:1px solid rgba(241,233,214,.16)}
+.step{padding:34px 0 34px 28px;border-bottom:1px solid rgba(241,233,214,.16)}
+.step i{font-style:normal;font-family:Cairo,sans-serif;font-weight:900;font-size:46px;color:var(--gold);line-height:1;display:block;margin-bottom:10px}
+.step h3{font-size:24px;font-weight:900;margin-bottom:4px}
+.step p{font-family:Cairo,sans-serif;font-weight:600;color:#b7b2a2;font-size:17px;line-height:1.85}
+
+/* المشغّل */
+.modal{position:fixed;inset:0;z-index:100;background:rgba(10,12,16,.94);display:grid;place-items:center;padding:20px}
+.modal[hidden]{display:none}
+.mbox{display:flex;gap:34px;align-items:center;max-width:min(980px,96vw);max-height:92vh}
+.mbox video{height:min(86vh,760px);aspect-ratio:9/16;background:#000;border-radius:6px;max-width:60vw}
+.mcap{max-width:340px;color:#F1E9D6}
+.mcap small{font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:17px;color:var(--gold)}
+.mcap h3{font-size:clamp(26px,3vw,38px);font-weight:900;line-height:1.35;margin:4px 0 8px}
+.mcap p{font-family:Cairo,sans-serif;font-weight:600;color:#b7b2a2}
+.mx,.mn{position:absolute;background:rgba(241,233,214,.12);color:#F1E9D6;border:0;border-radius:50%;width:48px;height:48px;font-size:26px;cursor:pointer;display:grid;place-items:center;transition:background .2s}
+.mx:hover,.mn:hover{background:var(--gold);color:#14171C}
+.mx{top:18px;left:18px;font-size:20px}
+.mn{top:50%;transform:translateY(-50%)}.mn.prev{right:18px}.mn.next{left:18px}
+@media(max-width:900px){
+  .top nav,.tab,.door{display:none}
+  .cta{bottom:11vh;font-size:17px}
+  .all{padding:80px 0 90px}.method{padding:80px 0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wc h3{font-size:16px}
+  .mbox{flex-direction:column;gap:14px;overflow:auto}.mbox video{height:auto;width:min(86vw,56vh*0.5625+0px);max-width:86vw;max-height:66vh}
+  .mcap{text-align:center;max-width:90vw}.mn{top:auto;bottom:18px;transform:none}.mn.prev{right:18px}.mn.next{left:18px}
+  .hero .palms{height:20vh}.hero .palms svg:nth-child(2n){display:none}.hero>div:first-child{transform:translateY(-9vh)}
+  .expand{height:220vh}
+  .scene{clip-path:inset(20% 12% 20% 12% round 6px)}
+  .series{height:auto;padding:80px 0 160px}.series .stage{position:relative;height:auto}
+  .row{opacity:1;transform:none;padding:18px 0;grid-template-columns:54px 1fr}.row .n{font-size:30px}
+  .works{height:auto;padding:80px 0 60px}.works .stage{position:relative;height:auto}
+  .works .inner{position:relative;padding:0 5vw}.works .head{position:relative;top:0;margin-bottom:30px}
+  .rail{grid-template-columns:1fr;height:auto;margin-top:0;gap:32px}
+  .vid{height:auto;width:min(300px,80vw)}.card .m{height:auto;padding-bottom:6px}
+}
+@media(prefers-reduced-motion:reduce){.row{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<!-- رسومات مشتركة: نخلة وهرم مروي -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="palm" viewBox="0 0 200 300">
+      <g fill="currentColor">
+        <path d="M92 300C97 220 103 165 100 105L111 105C115 165 109 222 113 300Z"/>
+        <path d="M105 100Q60 70 10 95Q60 82 105 104Z"/>
+        <path d="M105 100Q70 40 25 40Q75 55 105 104Z"/>
+        <path d="M105 100Q90 30 65 5Q105 40 108 102Z"/>
+        <path d="M105 100Q125 30 150 8Q112 45 106 102Z"/>
+        <path d="M105 100Q140 45 185 45Q135 60 106 104Z"/>
+        <path d="M105 100Q150 70 198 100Q150 85 106 106Z"/>
+        <path d="M105 100Q55 100 25 140Q65 112 105 106Z"/>
+        <path d="M105 100Q155 100 185 140Q145 112 106 106Z"/>
+      </g>
+    </symbol>
+    <symbol id="pyr" viewBox="0 0 60 100"><path fill="currentColor" d="M0 100L26 0H34L60 100Z"/><path d="M6 76H54M12 52H48M19 28H41" stroke="rgba(0,0,0,.18)" stroke-width="1.4" fill="none"/></symbol>
+    <linearGradient id="dawn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D98A4E"/><stop offset=".55" stop-color="#F3C987"/><stop offset="1" stop-color="#F8E4B8"/></linearGradient>
+    <linearGradient id="nile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2F8279"/><stop offset="1" stop-color="#16463F"/></linearGradient>
+    <linearGradient id="nightg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0A1219"/><stop offset="1" stop-color="#1B2E3A"/></linearGradient>
+    <linearGradient id="duskg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A1A2E"/><stop offset=".5" stop-color="#9C4A3A"/><stop offset="1" stop-color="#F0A24A"/></linearGradient>
+  </defs>
+</svg>
+
+<div class="top"><a href="#top">مدّ</a><nav><a href="#all">الأعمال</a><a href="#series">السلاسل</a><a href="#method">منهجنا</a></nav></div>
+<div class="tab">صوت الوعي النهري</div>
+
+<!-- 1 -->
+<header class="hero" id="top">
+  <div>
+    <img class="logo" src="assets/logo.png" alt="مدّ">
+    <h1>نمدّ <em>الحقيقة</em><br>إلى الشاشة</h1>
+  </div>
+  <div class="palms" aria-hidden="true">
+    <svg style="right:3vw" viewBox="0 0 200 300"><use href="#palm"/></svg>
+    <svg style="right:15vw;height:78%" viewBox="0 0 200 300"><use href="#palm"/></svg>
+    <svg style="left:4vw" viewBox="0 0 200 300"><use href="#palm"/></svg>
+    <svg style="left:17vw;height:70%" viewBox="0 0 200 300"><use href="#palm"/></svg>
+  </div>
+  <div class="ground"></div>
+  <a class="cta" href="#all">شاهد أعمالنا</a>
+  <div class="sub">مرّر للأسفل</div>
+</header>
+<div class="band"></div>
+
+<!-- 2: فجر على النيل -->
+<section class="expand sticky-wrap" id="expand">
+  <div class="stage">
+    <div class="cap"><h2 id="capT">من ضفاف النيل<br>نمدّ الصوت</h2></div>
+    <div class="scene" id="scene">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+        <rect width="1600" height="900" fill="url(#dawn)"/>
+        <g data-par="-90"><circle cx="800" cy="600" r="130" fill="#F5B83D"/><circle cx="800" cy="600" r="190" fill="#F5B83D" opacity=".18"/></g>
+        <path d="M0 640Q300 590 560 626T1100 616T1600 630V700H0Z" fill="#D2A05A"/>
+        <g data-par="-26" color="#8E5430">
+          <use href="#pyr" x="360" y="520" width="70" height="116"/>
+          <use href="#pyr" x="452" y="548" width="52" height="86"/>
+          <use href="#pyr" x="1110" y="530" width="64" height="106"/>
+          <use href="#pyr" x="1190" y="556" width="48" height="80"/>
+          <use href="#pyr" x="1250" y="540" width="58" height="96"/>
+        </g>
+        <rect y="636" width="1600" height="264" fill="url(#nile)"/>
+        <g fill="#F5B83D" opacity=".55">
+          <rect x="690" y="650" width="220" height="5"/><rect x="720" y="672" width="160" height="5"/>
+          <rect x="740" y="694" width="120" height="5"/><rect x="760" y="716" width="80" height="4"/>
+        </g>
+        <path d="M0 800Q200 770 420 790T900 800T1300 782T1600 800V900H0Z" fill="#16302B"/>
+        <g data-par="-14" color="#16302B">
+          <use href="#palm" x="60" y="520" width="250" height="375"/>
+          <use href="#palm" x="250" y="620" width="150" height="225"/>
+          <use href="#palm" x="1290" y="500" width="260" height="390"/>
+          <use href="#palm" x="1180" y="630" width="140" height="210"/>
+        </g>
+      </svg>
+    </div>
+    <div class="after" id="after"><b>لا انطباع. مقطع حقيقي ومصدر معلن.</b><span>مدّ الإعلامية</span></div>
+  </div>
+</section>
+
+<!-- 3: ليل على مروي -->
+<section class="series sticky-wrap" id="series">
+  <div class="stage">
+    <div class="bg">
+      <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+        <rect width="1600" height="900" fill="url(#nightg)"/>
+        <g fill="#F1E9D6" id="stars"></g>
+        <circle cx="1330" cy="170" r="54" fill="#F1E9D6" opacity=".92"/><circle cx="1352" cy="158" r="50" fill="#0F1C26"/>
+        <g color="#070D12">
+          <use href="#pyr" x="120" y="640" width="140" height="232"/>
+          <use href="#pyr" x="250" y="700" width="90" height="150"/>
+          <use href="#pyr" x="1230" y="660" width="120" height="200"/>
+          <use href="#pyr" x="1340" y="716" width="80" height="134"/>
+          <use href="#pyr" x="1410" y="690" width="100" height="166"/>
+        </g>
+        <path d="M0 850Q400 820 800 846T1600 838V900H0Z" fill="#070D12"/>
+        <g color="#070D12"><use href="#palm" x="-10" y="560" width="240" height="360"/><use href="#palm" x="1400" y="540" width="260" height="390"/></g>
+      </svg>
+    </div>
+    <div class="ghost" id="ghost">سلاسل</div>
+    <div class="rows">
+      <div class="k">ما نقدّمه</div>
+      <div class="row"><span class="n">01</span><h3>استقصائي</h3><p>تحقيقات من عدة دقائق، تتبّع قصة واحدة من أولها بالمصادر والوثائق.</p></div>
+      <div class="row"><span class="n">02</span><h3>تقارير</h3><p>تقارير مختصرة بخرائط وجرافيك، تشرح حدثًا واحدًا بوضوح.</p></div>
+      <div class="row"><span class="n">03</span><h3>أفق</h3><p>مقاطع حجّة وخطاب مباشر للمشاهد، تُبنى على أقوى ما قيل.</p></div>
+    </div>
+  </div>
+</section>
+<div class="band"></div>
+
+<!-- 4 -->
+<section class="works sticky-wrap" id="works">
+  <div class="stage">
+    <div class="head"><div class="k">المعرض</div><h2>أعمالنا</h2></div>
+    <div class="inner">
+      <div class="rail" id="feat"></div>
+    </div>
+    <div class="door r" id="dr"><svg class="pm" viewBox="0 0 200 300"><use href="#palm"/></svg><b>اضغط<br>على أي عمل</b><small>لتشغيله هنا مباشرة</small></div>
+    <div class="door l" id="dl"><svg class="pm" viewBox="0 0 200 300"><use href="#palm"/></svg><b>أعمالنا</b><small>MADD</small></div>
+  </div>
+</section>
+<div class="band"></div>
+
+
+<!-- كل الأعمال -->
+<section class="all" id="all">
+  <div class="wrap">
+    <div class="sec-h"><span class="kz">الأرشيف المرئي</span><h2>كل الأعمال</h2><p>اختر عملًا لتشغيله. الأعمال الكاملة تُعرض كاملة، وبقيتها مقتطفات من أول 50 ثانية.</p></div>
+    <div class="chips" role="tablist" aria-label="تصفية الأعمال">
+      <button class="chip on" data-f="all" role="tab" aria-selected="true">الكل</button>
+      <button class="chip" data-f="استقصائي" role="tab" aria-selected="false">استقصائي</button>
+      <button class="chip" data-f="تقرير" role="tab" aria-selected="false">تقارير</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- منهجنا -->
+<section class="method" id="method">
+  <div class="wrap">
+    <div class="sec-h light"><span class="kz">منهجنا</span><h2>كيف نعمل</h2></div>
+    <div class="steps">
+      <div class="step"><i>١</i><h3>مقطع حقيقي أولًا</h3><p>نبني الحلقة على لقطات حقيقية، ولا نلجأ إلى المصطنع إلا حين لا يوجد بديل.</p></div>
+      <div class="step"><i>٢</i><h3>مصادر معلنة</h3><p>لكل حلقة ملف مصادر يُراجع قبل أن يُكتب سطر من التعليق.</p></div>
+      <div class="step"><i>٣</i><h3>صوت رصين</h3><p>راوٍ واحد هادئ يحمل الحجة، وتأتي الحدّة على لسان أصحابها لا الراوي.</p></div>
+      <div class="step"><i>٤</i><h3>نسبة دقيقة</h3><p>ما يرويه طرف واحد يُنسب لقائله، وما لم يثبت يبقى خارج النص حتى يُتحقق منه.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- مشغّل -->
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="مشغّل الفيديو">
+  <button class="mx" id="mclose" aria-label="إغلاق">✕</button>
+  <button class="mn prev" id="mprev" aria-label="السابق">›</button>
+  <button class="mn next" id="mnext" aria-label="التالي">‹</button>
+  <div class="mbox">
+    <video id="mv" controls playsinline preload="none"></video>
+    <div class="mcap"><small id="mk"></small><h3 id="mt"></h3><p id="md"></p></div>
+  </div>
+</div>
+
+<!-- 5: غروب -->
+<section class="close">
+  <div class="bg">
+    <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
+      <rect width="1600" height="900" fill="url(#duskg)"/>
+      <circle cx="800" cy="640" r="210" fill="#F5B83D" opacity=".9"/>
+      <path d="M0 700Q300 660 600 690T1200 680T1600 695V760H0Z" fill="#6B2F2B"/>
+      <g color="#3A1B22"><use href="#pyr" x="300" y="600" width="80" height="132"/><use href="#pyr" x="1230" y="610" width="70" height="116"/><use href="#pyr" x="1300" y="630" width="52" height="86"/></g>
+      <rect y="740" width="1600" height="160" fill="#2B1822"/>
+      <g color="#1B0F16"><use href="#palm" x="20" y="470" width="300" height="450"/><use href="#palm" x="240" y="640" width="150" height="225"/><use href="#palm" x="1290" y="450" width="310" height="465"/><use href="#palm" x="1190" y="650" width="140" height="210"/></g>
+    </svg>
+  </div>
+  <div class="in">
+    <h2>تابعونا<br><em>صوت الوعي النهري</em></h2>
+    <p>تحقيقات وتقارير مرئية بالعربية، بإيقاع سريع وصوت رصين.</p>
+    <img src="assets/logo.png" alt="مدّ">
+  </div>
+</section>
+<footer>© مدّ الإعلامية</footer>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var clamp=function(x){return Math.max(0,Math.min(1,x))};
+  var ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
+  var vh=innerHeight,wide=innerWidth>900,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function prog(el){var r=el.getBoundingClientRect();return clamp(-r.top/(r.height-vh))}
+  /* نجوم */
+  var st=$('stars'),NS='http://www.w3.org/2000/svg',seed=7;
+  function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+  for(var i=0;i<70;i++){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',rnd()*1600);c.setAttribute('cy',rnd()*560);c.setAttribute('r',(.6+rnd()*1.6).toFixed(1));c.setAttribute('opacity',(.3+rnd()*.7).toFixed(2));st.appendChild(c)}
+
+  var ex=$('expand'),sc=$('scene'),capT=$('capT'),af=$('after'),pars=sc.querySelectorAll('[data-par]');
+  var se=$('series'),gh=$('ghost'),rows=document.querySelectorAll('.row');
+  var wk=$('works'),dr=$('dr'),dl=$('dl');
+  var topbar=document.querySelector('.top');
+  function tick(){
+    vh=innerHeight;topbar.classList.toggle('sc',scrollY>innerHeight*.85);
+    var p=reduce?1:prog(ex),e=ease(clamp(p/.75));
+    var tp=(wide?18:20)*(1-e),lf=(wide?38:12)*(1-e);
+    sc.style.clipPath='inset('+tp+'% '+lf+'% '+tp+'% '+lf+'% round '+(6*(1-e))+'px)';
+    capT.style.transform='scale('+(1+e*.4)+')';capT.style.opacity=String(1-clamp(e*2));
+    capT.style.color=e>.03?'#fff':'#14171C';capT.style.textShadow=e>.03?'0 2px 18px rgba(0,0,0,.5)':'none';
+    var a=clamp((p-.7)/.22);af.style.opacity=a;af.style.transform='translateY('+(26*(1-a))+'px)';
+    for(var i=0;i<pars.length;i++){pars[i].style.transform='translateY('+(parseFloat(pars[i].dataset.par)*(1-p)*-1)+'px)'}
+    if(wide){
+      var s=prog(se);gh.style.transform='translate('+(-s*55)+'vw,-50%)';
+      rows.forEach(function(r,i){r.classList.toggle('on',s>=i*.24+.04)});
+      var o=ease(clamp(prog(wk)/.45));
+      dr.style.transform='translateX('+(o*104)+'%)';dl.style.transform='translateX('+(-o*104)+'%)';
+    }
+  }
+  var q=false;function onS(){if(!q){q=true;requestAnimationFrame(function(){q=false;tick()})}}
+  addEventListener('scroll',onS,{passive:true});
+  addEventListener('resize',function(){wide=innerWidth>900;onS()});tick();
+
+
+  /* بيانات الأعمال */
+  var WORKS=[
+   {id:'ist12',k:'استقصائي',t:'قبرٌ حُفر في نيالا',d:'الفرقة 16 وقائدها ياسر فضل الله.',len:'5:16',full:1},
+   {id:'ist10',k:'استقصائي',t:'من بوغوتا إلى الفاشر',d:'جواز سفر كولومبي في يد مقاتل سوداني: من أين جاء؟',len:'5:10',full:1},
+   {id:'rep14',k:'تقرير',t:'الحدود الشرقية',d:'حشود على أبواب القضارف ونذر جبهة جديدة شرق السودان.',len:'2:39',full:1},
+   {id:'ist09',k:'استقصائي',t:'والله ما بننسحب',d:'بابنوسة والفرقة 22.',len:'3:21',orig:'3:21'},
+   {id:'ist04',k:'استقصائي',t:'الكوبرا: من يصنع نخبة الدعم السريع؟',d:'',len:'4:33',orig:'4:33'},
+   {id:'ist05',k:'استقصائي',t:'المجموعة 145',d:'',len:'5:14',orig:'5:14'},
+   {id:'ist06',k:'استقصائي',t:'طلال علي الريح وضربة البرج',d:'',len:'4:12',orig:'4:12'},
+   {id:'ist08',k:'استقصائي',t:'الرهيفة تنقد',d:'تحرير المصفاة والشهيد محمد صديق.',len:'3:14',orig:'3:14'},
+   {id:'ist07',k:'استقصائي',t:'قوات تأمين العاصمة',d:'',len:'2:21',orig:'2:21'}
+  ];
+  var PLAY='<svg viewBox="0 0 24 24"><path d="M5 3l16 9-16 9z"/></svg>';
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function card(w,i){
+    return '<button class="wc" data-i="'+i+'"><div class="th"><img src="media/'+w.id+'.jpg" alt="'+esc(w.t)+'" width="405" height="720" loading="lazy">'+
+    '<span class="tg">'+(w.full?w.k:'مقتطف')+'</span><span class="pb"><span>'+PLAY+'</span></span><span class="du">'+(w.full?w.len:'50 ث')+'</span></div>'+
+    '<small>'+w.k+'</small><h3>'+esc(w.t)+'</h3></button>';
+  }
+  var grid=$('grid'),flt='all';
+  function renderGrid(){
+    grid.innerHTML=WORKS.map(function(w,i){return (flt==='all'||w.k===flt)?card(w,i):''}).join('');
+  }
+  renderGrid();
+  document.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){
+    flt=c.dataset.f;document.querySelectorAll('.chip').forEach(function(x){var on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});renderGrid();
+  })});
+  /* المختارات داخل الأبواب */
+  $('feat').innerHTML=[0,1,2].map(function(i){var w=WORKS[i];
+    return '<article class="card"><div class="vid" data-i="'+i+'" tabindex="0" role="button" aria-label="تشغيل '+esc(w.t)+'"><img src="media/'+w.id+'.jpg" alt="'+esc(w.t)+'" loading="lazy"><div class="pl"><span>'+PLAY+'</span></div></div><div class="m"><small>'+w.k+' · '+w.len+'</small><h3>'+esc(w.t)+'</h3></div></article>'}).join('');
+  /* المشغّل */
+  var md=$('modal'),mv=$('mv'),cur=0,lastFocus=null;
+  function openM(i){
+    cur=(i+WORKS.length)%WORKS.length;var w=WORKS[cur];
+    mv.src='media/'+w.id+'.mp4';mv.poster='media/'+w.id+'.jpg';
+    $('mk').textContent=w.full?w.k+' · '+w.len:'مقتطف 50 ث من '+w.k+' · الأصل '+w.orig;
+    $('mt').textContent=w.t;$('md').textContent=w.d||'';
+    if(md.hidden){lastFocus=document.activeElement;md.hidden=false;document.body.style.overflow='hidden';$('mclose').focus()}
+    var p=mv.play();if(p&&p.catch)p.catch(function(){});
+  }
+  function closeM(){mv.pause();mv.removeAttribute('src');mv.load();md.hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+  document.addEventListener('click',function(e){
+    var t=e.target.closest('[data-i]');if(t&&!md.contains(t)){openM(+t.dataset.i)}
+  });
+  document.addEventListener('keydown',function(e){
+    if(md.hidden){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('vid')){e.preventDefault();openM(+e.target.dataset.i)}return}
+    if(e.key==='Escape')closeM();else if(e.key==='ArrowLeft')openM(cur+1);else if(e.key==='ArrowRight')openM(cur-1);
+  });
+  $('mclose').addEventListener('click',closeM);$('mprev').addEventListener('click',function(){openM(cur-1)});$('mnext').addEventListener('click',function(){openM(cur+1)});
+  md.addEventListener('click',function(e){if(e.target===md)closeM()});
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
+    var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();
+    var y=t.getBoundingClientRect().top+scrollY;
+    if(wide&&t.id==='works')y+=innerHeight*.9;
+    if(wide&&t.id==='series')y+=innerHeight*.7;
+    scrollTo({top:y,behavior:'smooth'});
+  })});
+})();
+</script>
+</body>
+</html>
