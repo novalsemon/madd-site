@@ -56,7 +56,7 @@ svg{display:block}
 .lg .lt{opacity:0;transform:translateY(70px);transform-box:fill-box;animation:lgrise .9s cubic-bezier(.2,.8,.2,1) forwards}
 .lg .l1{animation-delay:1.8s}.lg .l2{animation-delay:1.95s}.lg .l3{animation-delay:2.1s}.lg .l4{animation-delay:2.25s}
 .lg .shine{transform:translateX(-200px) skewX(-18deg);animation:lgshine 1.3s 3.1s ease-in-out forwards}
-.sun{position:absolute;z-index:1;left:50%;top:-4%;width:84%;aspect-ratio:1;margin-left:-42%;border-radius:50%;background:radial-gradient(circle,#F7C75A 0 54%,rgba(245,184,61,.38) 55% 69%,transparent 70%);opacity:0;transform:translateY(75vh) scale(.7);animation:lgsun 2.8s .1s cubic-bezier(.2,.7,.2,1) forwards}
+.sun{position:absolute;z-index:1;left:50%;top:-4%;width:84%;aspect-ratio:1;margin-left:-42%;border-radius:50%;background:radial-gradient(circle,#F7C75A 0 54%,rgba(245,184,61,.38) 55% 69%,transparent 70%);opacity:0;transform:translateY(75vh) scale(.7);animation:lgsun 2.8s .1s cubic-bezier(.2,.7,.2,1) forwards,sunp 6s 3.2s ease-in-out infinite}
 .hero h1,.hero .sub,.hero .cta{opacity:0}
 .hero h1{animation:lgfade 1s 3s ease forwards}
 .hero .cta{animation:lgcta 1s 4s ease forwards}
@@ -72,6 +72,32 @@ svg{display:block}
 @keyframes lgcta{from{opacity:0;transform:translate(-50%,18px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes lgpalm{to{transform:none}}
 @media(prefers-reduced-motion:reduce){.lg .sw{animation:none;fill-opacity:1;stroke-dashoffset:0}.lg .lt,.sun,.hero h1,.hero .sub,.hero .cta,.hero .palms svg{animation:none;opacity:1;transform:none}.hero .cta{transform:translateX(-50%)}.lg .shine{display:none}}
+
+
+/* حركات دائمة للمشاهد */
+@keyframes tw{0%,100%{opacity:var(--o,.8)}50%{opacity:.1}}
+@keyframes sway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.9deg)}}
+@keyframes flut{0%,100%{transform:rotate(-2.8deg)}50%{transform:rotate(3.2deg)}}
+@keyframes moonf{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes halo{0%,100%{opacity:.1;transform:scale(1)}50%{opacity:.26;transform:scale(1.08)}}
+@keyframes cloud{from{transform:translateX(-460px)}to{transform:translateX(2100px)}}
+@keyframes shoot{0%,84%{opacity:0;transform:translate(1280px,40px) rotate(24deg)}86%{opacity:1}95%{opacity:0;transform:translate(520px,330px) rotate(24deg)}100%{opacity:0;transform:translate(520px,330px)}}
+@keyframes shim{0%,100%{transform:scaleX(.72);opacity:.3}50%{transform:scaleX(1.08);opacity:.7}}
+@keyframes flap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(-.6)}}
+@keyframes fly{from{transform:translateX(-240px)}to{transform:translateX(1900px)}}
+@keyframes dustf{0%,100%{transform:translate(0,0);opacity:0}25%{opacity:.85}55%{transform:translate(var(--dx),var(--dy))}80%{opacity:.6}}
+@keyframes sunp{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway var(--d,5s) ease-in-out var(--dl,0s) infinite}
+.fr{transform-box:view-box;transform-origin:105px 100px;animation:flut var(--fd,3.2s) ease-in-out var(--fl,0s) infinite}
+.moon{transform-box:fill-box;transform-origin:center;animation:moonf 8s ease-in-out infinite}
+.halo{transform-box:fill-box;transform-origin:center;animation:halo 6s ease-in-out infinite}
+.cloud{animation:cloud var(--cd,80s) linear var(--cl,0s) infinite}
+.shoot{animation:shoot 11s linear 2s infinite;opacity:0}
+.shim{transform-box:fill-box;transform-origin:center;animation:shim 4s ease-in-out var(--sd,0s) infinite}
+.bird{animation:fly var(--bd,30s) linear var(--bl,0s) infinite}
+.bird path{transform-box:fill-box;transform-origin:center;animation:flap .75s ease-in-out infinite}
+.dust{animation:dustf var(--dd,9s) ease-in-out var(--dl2,0s) infinite;opacity:0}
+@media(prefers-reduced-motion:reduce){.sway,.fr,.moon,.halo,.cloud,.shoot,.shim,.bird,.bird path,.dust{animation:none!important}}
 
 /* 2) المشهد يتّسع (فجر على النيل) */
 .expand{height:260vh}
@@ -132,31 +158,32 @@ svg{display:block}
 .sx-glow.g2{background:radial-gradient(closest-side,#E0704A,transparent)}
 
 /* 4) المعرض */
-.works{height:260vh}
+.works{height:420vh}
 .works .stage{background:var(--sand);color:var(--ink)}
-.works .inner{position:absolute;inset:0;display:grid;place-items:center;padding:86px 4vw 40px}
 .works .head{position:absolute;top:80px;inset-inline:0;text-align:center}
 .works .head .k{color:var(--terra);font-size:14px;font-weight:500}
 .works .head h2{font-size:clamp(28px,4vw,50px);font-weight:900;line-height:1.3}
-.rail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2vw;height:min(66vh,640px);margin-top:70px;width:min(900px,92vw)}
-.card{display:flex;flex-direction:column;min-width:0;height:100%}
-.vid{position:relative;aspect-ratio:9/16;height:calc(100% - 70px);margin-inline:auto;background:#000;cursor:pointer;border-radius:4px;overflow:hidden;box-shadow:0 12px 30px rgba(60,40,10,.25)}
-.vid video,.vid img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.vid .pl{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 55%,rgba(0,0,0,.5))}
-.vid .pl span{width:60px;height:60px;border-radius:50%;background:var(--gold);display:grid;place-items:center;transition:transform .2s}
-.vid:hover .pl span{transform:scale(1.1)}
-.vid .pl svg{width:24px;height:24px;fill:#14171C;margin-inline-end:-3px}
-.vid.on .pl,.vid.on img{display:none}
-.card .m{height:70px;text-align:center;padding-top:10px}
-.card .m small{color:var(--terra);font-size:12.5px}
-.card .m h3{font-size:19px;font-weight:800;line-height:1.4}
-.door{position:absolute;top:0;bottom:0;width:50.4%;background:#F7EFDA;z-index:3;will-change:transform;display:grid;align-content:center;padding:0 6vw;overflow:hidden}
-.door.r{right:0;border-left:2px solid var(--ochre)}
-.door.l{left:0;border-right:2px solid var(--ochre);text-align:left}
-.door b{font-family:Cairo,sans-serif;font-weight:900;font-size:clamp(28px,5vw,70px);line-height:1.2;color:#14171C;position:relative;z-index:1}
-.door small{font-size:13px;color:#7a6a45;margin-top:10px;position:relative;z-index:1}
-.door svg.pm{position:absolute;bottom:-4%;height:58%;width:auto;color:rgba(46,74,44,.18)}
-.door.r svg.pm{left:-4%}.door.l svg.pm{right:-4%}
+.cf-bg{position:absolute;top:50%;right:0;transform:translateY(-50%);font-family:Cairo,sans-serif;font-weight:900;font-size:clamp(200px,38vw,560px);line-height:1;color:transparent;-webkit-text-stroke:2px rgba(168,69,44,.17);white-space:nowrap;will-change:transform;pointer-events:none}
+.works .stage{perspective:1500px}
+.works .head{z-index:6}
+.cf{--ch:min(58vh,520px);position:absolute;inset:0;transform-style:preserve-3d}
+.cf-i{position:absolute;left:50%;top:50%;height:var(--ch);aspect-ratio:9/16;margin:0;padding:0;border:0;background:#000;border-radius:8px;overflow:hidden;cursor:pointer;box-shadow:0 24px 50px rgba(50,30,8,.35);will-change:transform,opacity}
+.cf-i img{width:100%;height:100%;object-fit:cover;display:block}
+.cf-i::after{content:"";position:absolute;inset:0;background:rgba(20,15,8,var(--dk,.5));pointer-events:none}
+.cf-i .pl{position:absolute;inset:0;z-index:2;display:grid;place-items:center;opacity:0;transition:opacity .3s}
+.cf-i.act .pl{opacity:1}
+.cf-i .pl span{width:66px;height:66px;border-radius:50%;background:var(--gold);display:grid;place-items:center;transition:transform .2s}
+.cf-i.act:hover .pl span{transform:scale(1.1)}
+.cf-i .pl svg{width:26px;height:26px;fill:#14171C;margin-inline-end:-3px}
+.cf-i.act{outline:3px solid var(--gold);outline-offset:-3px}
+.cf-cap{position:absolute;bottom:7vh;inset-inline:0;text-align:center;z-index:6;pointer-events:none}
+.cf-cap small{font:700 19px "Reem Kufi",Cairo,sans-serif;color:var(--terra)}
+.cf-cap h3{font-size:clamp(24px,3.4vw,42px);font-weight:900;line-height:1.3}
+.cf-dots{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.cf-dots i{width:8px;height:8px;border-radius:50%;background:rgba(20,23,28,.22);transition:all .3s}
+.cf-dots i.on{background:var(--terra);width:26px;border-radius:6px}
+.cf-hint{position:absolute;bottom:2.2vh;inset-inline:0;text-align:center;font:700 14px Cairo,sans-serif;color:#7a6a45;z-index:6}
+
 
 /* 5) الختام (غروب) */
 .close{height:100vh;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;background:#2a1a22}
@@ -275,14 +302,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   .sx{width:90vw;top:-2vh}.sx-tabs{gap:10px;margin-bottom:4vh}.sx-tab{font-size:15px}.sx-tab i{margin-inline-end:4px}
   .sx-stage{height:50vh}.sx-item h3{font-size:19vw}.sx-item p{font-size:16.5px}.sx-n{font-size:46vw;top:4vh}
   /* المعرض: أبواب ثم شريط أعمال يُسحب جانبيًا */
-  .works{height:230vh}
-  .works .head{top:62px}.works .head h2{font-size:30px}
-  .works .inner{padding:96px 0 30px;place-items:center}
-  .rail{display:flex;grid-template-columns:none;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;width:100vw;height:auto;margin-top:34px;padding:6px 18vw 18px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .rail::-webkit-scrollbar{display:none}
-  .card{flex:0 0 64vw;height:auto;scroll-snap-align:center}
-  .vid{height:auto;width:100%}.card .m{height:auto;padding-bottom:4px}
-  .door{display:grid;padding:0 3vw}.door b{font-size:7.4vw}.door small{display:none}.door svg.pm{display:none}
+  .works .head{top:62px}.works .head h2{font-size:28px}.cf{--ch:min(52vh,460px)}.cf-hint{font-size:12.5px}
 }
 @media(prefers-reduced-motion:reduce){.row{opacity:1;transform:none;transition:none}}
 </style>
@@ -295,14 +315,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
     <symbol id="palm" viewBox="0 0 200 300">
       <g fill="currentColor">
         <path d="M92 300C97 220 103 165 100 105L111 105C115 165 109 222 113 300Z"/>
-        <path d="M105 100Q60 70 10 95Q60 82 105 104Z"/>
-        <path d="M105 100Q70 40 25 40Q75 55 105 104Z"/>
-        <path d="M105 100Q90 30 65 5Q105 40 108 102Z"/>
-        <path d="M105 100Q125 30 150 8Q112 45 106 102Z"/>
-        <path d="M105 100Q140 45 185 45Q135 60 106 104Z"/>
-        <path d="M105 100Q150 70 198 100Q150 85 106 106Z"/>
-        <path d="M105 100Q55 100 25 140Q65 112 105 106Z"/>
-        <path d="M105 100Q155 100 185 140Q145 112 106 106Z"/>
+        <path class="fr" style="--fd:3.0s;--fl:-0.00s" d="M105 100Q60 70 10 95Q60 82 105 104Z"/>
+        <path class="fr" style="--fd:3.7s;--fl:-0.45s" d="M105 100Q70 40 25 40Q75 55 105 104Z"/>
+        <path class="fr" style="--fd:4.4s;--fl:-0.90s" d="M105 100Q90 30 65 5Q105 40 108 102Z"/>
+        <path class="fr" style="--fd:3.0s;--fl:-1.35s" d="M105 100Q125 30 150 8Q112 45 106 102Z"/>
+        <path class="fr" style="--fd:3.7s;--fl:-1.80s" d="M105 100Q140 45 185 45Q135 60 106 104Z"/>
+        <path class="fr" style="--fd:4.4s;--fl:-2.25s" d="M105 100Q150 70 198 100Q150 85 106 106Z"/>
+        <path class="fr" style="--fd:3.0s;--fl:-2.70s" d="M105 100Q55 100 25 140Q65 112 105 106Z"/>
+        <path class="fr" style="--fd:3.7s;--fl:-3.15s" d="M105 100Q155 100 185 140Q145 112 106 106Z"/>
       </g>
     </symbol>
     <symbol id="pyr" viewBox="0 0 60 100"><path fill="currentColor" d="M0 100L26 0H34L60 100Z"/><path d="M6 76H54M12 52H48M19 28H41" stroke="rgba(0,0,0,.18)" stroke-width="1.4" fill="none"/></symbol>
@@ -355,7 +375,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
     <div class="scene" id="scene">
       <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
         <rect width="1600" height="900" fill="url(#dawn)"/>
-        <g data-par="-90"><circle cx="800" cy="600" r="130" fill="#F5B83D"/><circle cx="800" cy="600" r="190" fill="#F5B83D" opacity=".18"/></g>
+        <g class="cloud" style="--cd:110s;--cl:-40s"><g fill="#fff" opacity=".42"><ellipse cx="0" cy="170" rx="120" ry="24"/><ellipse cx="-72" cy="182" rx="80" ry="18"/><ellipse cx="86" cy="184" rx="92" ry="18"/></g></g>
+        <g class="cloud" style="--cd:150s;--cl:-100s"><g fill="#fff" opacity=".3"><ellipse cx="0" cy="290" rx="150" ry="26"/><ellipse cx="-90" cy="302" rx="90" ry="18"/><ellipse cx="100" cy="304" rx="100" ry="18"/></g></g>
+        <g class="bird" style="--bd:38s;--bl:-8s"><g transform="translate(0,230)"><path d="M0 0Q9 -9 18 0Q27 -9 36 0" fill="none" stroke="#7a4b2a" stroke-width="2.6" stroke-linecap="round"/></g></g>
+        <g class="bird" style="--bd:38s;--bl:-5s"><g transform="translate(40,252) scale(.8)"><path d="M0 0Q9 -9 18 0Q27 -9 36 0" fill="none" stroke="#7a4b2a" stroke-width="2.8" stroke-linecap="round"/></g></g>
+        <g class="bird" style="--bd:46s;--bl:-30s"><g transform="translate(0,150) scale(.7)"><path d="M0 0Q9 -9 18 0Q27 -9 36 0" fill="none" stroke="#7a4b2a" stroke-width="3" stroke-linecap="round"/></g></g>
+        <g data-par="-90"><circle cx="800" cy="600" r="130" fill="#F5B83D"/><circle class="halo" cx="800" cy="600" r="190" fill="#F5B83D" opacity=".18"/></g>
         <path d="M0 640Q300 590 560 626T1100 616T1600 630V700H0Z" fill="#D2A05A"/>
         <g data-par="-26" color="#8E5430">
           <use href="#pyr" x="360" y="520" width="70" height="116"/>
@@ -367,8 +392,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
         <g class="mo" data-par="-26" color="#8E5430"><use href="#pyr" x="588" y="556" width="46" height="76"/><use href="#pyr" x="985" y="544" width="52" height="86"/></g>
         <rect y="636" width="1600" height="264" fill="url(#nile)"/>
         <g fill="#F5B83D" opacity=".55">
-          <rect x="690" y="650" width="220" height="5"/><rect x="720" y="672" width="160" height="5"/>
-          <rect x="740" y="694" width="120" height="5"/><rect x="760" y="716" width="80" height="4"/>
+          <rect class="shim" x="690" y="650" width="220" height="5"/><rect class="shim" style="--sd:-1s" x="720" y="672" width="160" height="5"/>
+          <rect class="shim" style="--sd:-2s" x="740" y="694" width="120" height="5"/><rect class="shim" style="--sd:-3s" x="760" y="716" width="80" height="4"/>
         </g>
         <path d="M0 800Q200 770 420 790T900 800T1300 782T1600 800V900H0Z" fill="#16302B"/>
         <g class="mo" data-par="-14" color="#16302B"><use href="#palm" x="520" y="610" width="190" height="285"/><use href="#palm" x="905" y="625" width="170" height="255"/></g>
@@ -391,7 +416,9 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
       <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
         <rect width="1600" height="900" fill="url(#nightg)"/>
         <g fill="#F1E9D6" id="stars"></g>
-        <circle cx="300" cy="170" r="54" fill="#F1E9D6" opacity=".92"/><circle cx="322" cy="158" r="50" fill="#14232F"/>
+        <g id="dust" fill="#F5B83D"></g>
+        <g class="shoot"><path d="M0 0L-130 -54" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/><circle r="3.2" fill="#fff"/></g>
+        <circle class="halo" cx="300" cy="170" r="110" fill="#F1E9D6"/><g class="moon"><circle cx="300" cy="170" r="54" fill="#F1E9D6" opacity=".92"/><circle cx="322" cy="158" r="50" fill="#14232F"/></g>
         <g color="#070D12">
           <use href="#pyr" x="120" y="640" width="140" height="232"/>
           <use href="#pyr" x="250" y="700" width="90" height="150"/>
@@ -400,7 +427,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
           <use href="#pyr" x="1410" y="690" width="100" height="166"/>
         </g>
         <g class="mo" color="#070D12"><use href="#pyr" x="585" y="700" width="70" height="116"/><use href="#pyr" x="965" y="720" width="60" height="100"/><use href="#palm" x="545" y="610" width="170" height="255"/><use href="#palm" x="925" y="635" width="150" height="225"/></g>
-        <circle class="mo" cx="640" cy="130" r="40" fill="#F1E9D6"/><circle class="mo" cx="658" cy="120" r="37" fill="#14232F"/>
+        <circle class="mo halo" cx="640" cy="130" r="80" fill="#F1E9D6"/><g class="mo moon"><circle cx="640" cy="130" r="40" fill="#F1E9D6"/><circle cx="658" cy="120" r="37" fill="#14232F"/></g>
         <path d="M0 850Q400 820 800 846T1600 838V900H0Z" fill="#070D12"/>
         <g color="#070D12"><use href="#palm" x="-10" y="560" width="240" height="360"/><use href="#palm" x="1400" y="540" width="260" height="390"/></g>
       </svg>
@@ -450,12 +477,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 <!-- 4 -->
 <section class="works sticky-wrap" id="works">
   <div class="stage">
+    <div class="cf-bg" id="cfbg" aria-hidden="true">المعرض</div>
     <div class="head"><div class="k">المعرض</div><h2>مختارات من أعمالنا</h2></div>
-    <div class="inner">
-      <div class="rail" id="feat"></div>
-    </div>
-    <div class="door r" id="dr"><svg class="pm" viewBox="0 0 200 300"><use href="#palm"/></svg><b>اضغط<br>على أي عمل</b><small>لتشغيله هنا مباشرة</small></div>
-    <div class="door l" id="dl"><svg class="pm" viewBox="0 0 200 300"><use href="#palm"/></svg><b>المعرض</b><small>MADD</small></div>
+    <div class="cf" id="cf"></div>
+    <div class="cf-cap"><small id="cfk"></small><h3 id="cft"></h3><div class="cf-dots" id="cfd"></div></div>
+    <div class="cf-hint">مرّر للتنقل · اضغط على العمل لتشغيله</div>
   </div>
 </section>
 <div class="band"></div>
@@ -495,6 +521,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   <div class="bg">
     <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice">
       <rect width="1600" height="900" fill="url(#duskg)"/>
+      <g class="cloud" style="--cd:120s;--cl:-60s"><g fill="#ffcf9a" opacity=".3"><ellipse cx="0" cy="250" rx="150" ry="22"/><ellipse cx="-90" cy="262" rx="90" ry="16"/><ellipse cx="100" cy="264" rx="100" ry="16"/></g></g>
+      <g class="bird" style="--bd:30s;--bl:-12s"><g transform="translate(0,300)"><path d="M0 0Q9 -9 18 0Q27 -9 36 0" fill="none" stroke="#2a1420" stroke-width="2.8" stroke-linecap="round"/></g></g>
+      <g class="bird" style="--bd:30s;--bl:-9.5s"><g transform="translate(36,322) scale(.8)"><path d="M0 0Q9 -9 18 0Q27 -9 36 0" fill="none" stroke="#2a1420" stroke-width="3" stroke-linecap="round"/></g></g>
+      <g class="bird" style="--bd:30s;--bl:-10.8s"><g transform="translate(-30,336) scale(.65)"><path d="M0 0Q9 -9 18 0Q27 -9 36 0" fill="none" stroke="#2a1420" stroke-width="3.2" stroke-linecap="round"/></g></g>
+      <circle class="halo" cx="800" cy="640" r="290" fill="#F5B83D"/>
       <circle cx="800" cy="640" r="210" fill="#F5B83D" opacity=".9"/>
       <path d="M0 700Q300 660 600 690T1200 680T1600 695V760H0Z" fill="#6B2F2B"/>
       <g color="#3A1B22"><use href="#pyr" x="300" y="600" width="80" height="132"/><use href="#pyr" x="1230" y="610" width="70" height="116"/><use href="#pyr" x="1300" y="630" width="52" height="86"/></g>
@@ -521,11 +552,13 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   /* نجوم */
   var st=$('stars'),NS='http://www.w3.org/2000/svg',seed=7;
   function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
-  for(var i=0;i<70;i++){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',rnd()*1600);c.setAttribute('cy',rnd()*560);c.setAttribute('r',(.6+rnd()*1.6).toFixed(1));c.setAttribute('opacity',(.3+rnd()*.7).toFixed(2));st.appendChild(c)}
+  for(var i=0;i<70;i++){var c=document.createElementNS(NS,'circle');c.setAttribute('cx',rnd()*1600);c.setAttribute('cy',rnd()*560);c.setAttribute('r',(.6+rnd()*1.6).toFixed(1));c.setAttribute('opacity',(.3+rnd()*.7).toFixed(2));c.style.setProperty('--o',(.35+rnd()*.6).toFixed(2));c.style.animation='tw '+(2+rnd()*4).toFixed(1)+'s ease-in-out '+(-rnd()*6).toFixed(1)+'s infinite';st.appendChild(c)}
+  var du=$('dust');for(var j=0;j<18;j++){var q2=document.createElementNS(NS,'circle');q2.setAttribute('cx',(150+rnd()*1300).toFixed(0));q2.setAttribute('cy',(420+rnd()*380).toFixed(0));q2.setAttribute('r',(1.5+rnd()*2).toFixed(1));q2.setAttribute('class','dust');q2.style.setProperty('--dx',(rnd()*80-40).toFixed(0)+'px');q2.style.setProperty('--dy','-'+(30+rnd()*70).toFixed(0)+'px');q2.style.setProperty('--dd',(7+rnd()*6).toFixed(1)+'s');q2.style.setProperty('--dl2','-'+(rnd()*10).toFixed(1)+'s');du.appendChild(q2)}
+  document.querySelectorAll('use').forEach(function(u){if(u.getAttribute('href')==='#palm'){u.classList.add('sway');u.style.setProperty('--d',(4+rnd()*3.5).toFixed(1)+'s');u.style.setProperty('--dl','-'+(rnd()*6).toFixed(1)+'s')}});
 
   var ex=$('expand'),sc=$('scene'),capT=$('capT'),af=$('after'),pars=sc.querySelectorAll('[data-par]');
   var se=$('series'),gh=$('ghost'),sxI=document.querySelectorAll('.sx-item'),sxT=document.querySelectorAll('.sx-tab'),sxG=document.querySelectorAll('.sx-glow');
-  var wk=$('works'),dr=$('dr'),dl=$('dl');
+  var wk=$('works'),cfItems=[],cfBg=$('cfbg'),cfK=$('cfk'),cfT=$('cft'),cfD=$('cfd'),cfAct=-1,cfFeat=[0,1,2,3,4,5,6,7];
   var topbar=document.querySelector('.top');
   sxT.forEach(function(t){t.addEventListener('click',function(){
     var i=+t.dataset.i,top=se.getBoundingClientRect().top+scrollY;
@@ -553,8 +586,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
       sxI.forEach(function(el,i){el.classList.toggle('on',i===ix);el.classList.toggle('past',i<ix)});
       sxT.forEach(function(t,i){t.classList.toggle('on',i===ix);t.style.setProperty('--p',clamp(s*3-i))});
       sxG.forEach(function(g,i){g.classList.toggle('on',i===ix)});
-      var o=ease(clamp(prog(wk)/.45));
-      dr.style.transform='translateX('+(o*104)+'%)';dl.style.transform='translateX('+(-o*104)+'%)';
+      cfUpdate(prog(wk));
     }
   }
   var q=false;function onS(){if(!q){q=true;requestAnimationFrame(function(){q=false;tick()})}}
@@ -607,8 +639,33 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
     flt=c.dataset.f;document.querySelectorAll('.chip').forEach(function(x){var on=x===c;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});renderGrid();
   })});
   /* المختارات داخل الأبواب */
-  $('feat').innerHTML=[0,1,2].map(function(i){var w=WORKS[i];
-    return '<article class="card"><div class="vid" data-i="'+i+'" tabindex="0" role="button" aria-label="تشغيل '+esc(w.t)+'"><img src="media/'+w.id+'.jpg" alt="'+esc(w.t)+'" loading="lazy"><div class="pl"><span>'+PLAY+'</span></div></div><div class="m"><small>'+w.k+' · '+w.len+'</small><h3>'+esc(w.t)+'</h3></div></article>'}).join('');
+
+  /* المعرض: coverflow يتحرك بالتمرير */
+  function cfUpdate(p){
+    var n=cfItems.length;if(!n)return;
+    var pos=p*(n-1),w=cfItems[0].offsetWidth||200,step=w*(innerWidth<900?.66:.74),a=Math.round(pos);
+    cfItems.forEach(function(el,i){
+      var off=i-pos,ab=Math.abs(off),ry=Math.max(-1.4,Math.min(1.4,off))*26;
+      el.style.transform='translate(-50%,-50%) translateX('+(-off*step)+'px) translateZ('+(-ab*110)+'px) rotateY('+ry+'deg) scale('+(1-Math.min(ab,2.4)*.1)+')';
+      el.style.zIndex=100-Math.round(ab*10);
+      el.style.opacity=Math.max(0,1-Math.max(0,ab-1.5)*.55);
+      el.style.setProperty('--dk',Math.min(.62,ab*.42).toFixed(2));
+      el.classList.toggle('act',i===a);
+    });
+    cfBg.style.transform='translate('+(-p*22)+'vw,-50%)';
+    if(a!==cfAct){cfAct=a;var wk2=WORKS[cfFeat[a]];cfK.textContent=wk2.k+' · '+wk2.len;cfT.textContent=wk2.t;
+      Array.prototype.forEach.call(cfD.children,function(d,i){d.classList.toggle('on',i===a)})}
+  }
+  function sizeWorks(){wk.style.height=(innerHeight*(1+(cfFeat.length-1)*.45))+'px'}
+  cfFeat.forEach(function(wi,k){
+    var w=WORKS[wi],b=document.createElement('button');b.className='cf-i';b.dataset.k=k;b.setAttribute('aria-label','تشغيل '+w.t);
+    b.innerHTML='<img src="media/'+w.id+'.jpg" alt="'+esc(w.t)+'" loading="lazy"><span class="pl"><span>'+PLAY+'</span></span>';
+    b.addEventListener('click',function(){
+      if(k===cfAct){openM(wi)}else{var t=wk.getBoundingClientRect().top+scrollY;scrollTo({top:t+k/(cfFeat.length-1)*(wk.offsetHeight-innerHeight),behavior:'smooth'})}
+    });
+    $('cf').appendChild(b);cfItems.push(b);cfD.appendChild(document.createElement('i'));
+  });
+  sizeWorks();addEventListener('resize',function(){sizeWorks();onS()});onS();
   /* المشغّل */
   var md=$('modal'),mv=$('mv'),cur=0,lastFocus=null;
   function openM(i){
@@ -622,7 +679,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   }
   function closeM(){if(document.fullscreenElement&&document.exitFullscreen){try{document.exitFullscreen()}catch(x){}}mv.pause();mv.removeAttribute('src');mv.load();md.hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
   document.addEventListener('click',function(e){
-    var t=e.target.closest('[data-i]');if(t&&!md.contains(t)){openM(+t.dataset.i)}
+    var t=e.target.closest('.wc');if(t&&!md.contains(t)){openM(+t.dataset.i)}
   });
   document.addEventListener('keydown',function(e){
     if(md.hidden){if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('vid')){e.preventDefault();openM(+e.target.dataset.i)}return}
@@ -633,7 +690,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   document.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(e){
     var t=document.querySelector(a.getAttribute('href'));if(!t)return;e.preventDefault();
     var y=t.getBoundingClientRect().top+scrollY;
-    if(t.id==='works')y+=innerHeight*.9;
     if(t.id==='series')y+=innerHeight*1.2;
     scrollTo({top:y,behavior:'smooth'});
   })});
