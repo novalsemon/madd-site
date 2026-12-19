@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>مدّ الإعلامية — صوت الوعي النهري</title>
 <meta name="claude:search" content="موقع معرض أعمال لشركة إعلامية سودانية. صفحة واحدة تتحرك مع التمرير: مشهد فجر على النيل بنخيل وأهرام مروي، ثم سلاسل الإنتاج بليل، ثم معرض ثلاثة فيديوهات تُشغَّل بالضغط، وختام بغروب. هوية بألوان الرمل والذهبي وزخرفة مثلثات.">
-<meta name="description" content="مدّ الإعلامية: تقارير وتحقيقات مرئية. معرض أعمالنا.">
+<meta name="description" content="مدّ الإعلامية: قناة إخبارية سودانية تقدّم تقارير وتحقيقات مرئية بالعربية.">
 <meta name="theme-color" content="#EBDDBC">
 <meta property="og:type" content="website">
 <meta property="og:title" content="مدّ الإعلامية — صوت الوعي النهري">
-<meta property="og:description" content="تقارير وتحقيقات مرئية بالعربية تُبنى على الوثيقة والمقطع الحقيقي.">
+<meta property="og:description" content="قناة إخبارية سودانية: تقارير وتحقيقات مرئية بالعربية.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314171C'/%3E%3Cpath d='M10 40Q24 18 40 30Q46 14 52 8Q50 26 56 34Q40 50 10 40Z' fill='%23F5B83D'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -193,6 +193,18 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .step h3{font-size:24px;font-weight:900;margin-bottom:4px}
 .step p{font-family:Cairo,sans-serif;font-weight:600;color:#b7b2a2;font-size:17px;line-height:1.85}
 
+/* عن القناة */
+.about{background:var(--night);padding:110px 0;position:relative;overflow:hidden}
+.about::before{content:"";position:absolute;inset-inline:0;top:0;height:16px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='16'%3E%3Cpath d='M0 0L10 16L20 0Z' fill='%23A8452C'/%3E%3Cpath d='M20 0L30 16L40 0Z' fill='%231F5F5B'/%3E%3C/svg%3E") repeat-x;opacity:.85}
+.ab-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:60px;align-items:center}
+.ab-t .kz{font-family:"Reem Kufi",Cairo,sans-serif;font-weight:700;font-size:19px;color:var(--gold);letter-spacing:.04em}
+.ab-t h2{font-size:clamp(34px,5vw,60px);font-weight:900;line-height:1.25;margin:4px 0 18px}
+.ab-t p{font-family:Cairo,sans-serif;font-weight:600;font-size:19px;line-height:1.95;color:#cfc9b8;margin-bottom:14px}
+.ab-n{display:grid;gap:0;border-top:1px solid rgba(241,233,214,.16)}
+.ab-n div{padding:22px 0;border-bottom:1px solid rgba(241,233,214,.16);display:flex;align-items:baseline;gap:18px}
+.ab-n b{font-family:Cairo,sans-serif;font-weight:900;font-size:54px;line-height:1;color:var(--gold);min-width:90px}
+.ab-n span{font-family:"Reem Kufi",Cairo,sans-serif;font-weight:700;font-size:20px;color:#F1E9D6}
+
 /* المشغّل */
 .modal{position:fixed;inset:0;z-index:100;background:rgba(10,12,16,.94);display:grid;place-items:center;padding:20px}
 .modal[hidden]{display:none}
@@ -211,10 +223,16 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   .tab{display:none}
   .top nav{gap:16px}.top a{font-size:15px}
   .cta{bottom:11vh;font-size:17px}
-  .all{padding:80px 0 90px}.method{padding:80px 0}
+  .all{padding:80px 0 90px}.about{padding:80px 0}
+  .ab-grid{grid-template-columns:1fr;gap:34px}.ab-t p{font-size:17px}.ab-n b{font-size:44px;min-width:72px}.ab-n span{font-size:18px}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wc h3{font-size:16px}
-  .mbox{flex-direction:column;gap:14px;overflow:auto}.mbox video{height:auto;width:min(86vw,56vh*0.5625);max-width:86vw;max-height:66vh}
-  .mcap{text-align:center;max-width:90vw}.mn{top:auto;bottom:18px;transform:none}.mn.prev{right:18px}.mn.next{left:18px}
+  .modal{padding:0;background:#000}
+  .mbox{position:fixed;inset:0;display:block;max-width:none;max-height:none}
+  .mbox video{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;aspect-ratio:auto;object-fit:contain;border-radius:0;background:#000}
+  .mcap{position:absolute;top:0;inset-inline:0;max-width:none;padding:16px 72px 56px 16px;text-align:right;background:linear-gradient(rgba(0,0,0,.78),transparent);pointer-events:none;z-index:2}
+  .mcap h3{font-size:19px;margin:0}.mcap small{font-size:14px}.mcap p{display:none}
+  .mx{z-index:5;top:12px;left:12px;width:44px;height:44px}
+  .mn{z-index:4;top:50%;bottom:auto;transform:translateY(-50%);width:42px;height:42px;opacity:.55}.mn.prev{right:8px}.mn.next{left:8px}
   .hero .palms{height:20vh}.hero .palms svg:nth-child(2n){display:none}.hero>div:first-child{transform:translateY(-9vh)}
   .expand{height:230vh}
   .scene{clip-path:inset(20% 12% 20% 12% round 6px)}
@@ -262,7 +280,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   </defs>
 </svg>
 
-<div class="top"><a href="#top">مدّ</a><nav><a href="#all">الأعمال</a><a href="#series">السلاسل</a><a href="#method">منهجنا</a></nav></div>
+<div class="top"><a href="#top">مدّ</a><nav><a href="#all">الأعمال</a><a href="#series">السلاسل</a><a href="#about">عن القناة</a></nav></div>
 <div class="tab">صوت الوعي النهري</div>
 
 <!-- 1 -->
@@ -392,15 +410,21 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
   </div>
 </section>
 
-<!-- منهجنا -->
-<section class="method" id="method">
+<!-- عن القناة -->
+<section class="about" id="about">
   <div class="wrap">
-    <div class="sec-h light"><span class="kz">منهجنا</span><h2>كيف نعمل</h2></div>
-    <div class="steps">
-      <div class="step"><i>١</i><h3>مقطع حقيقي أولًا</h3><p>نبني الحلقة على لقطات حقيقية، ولا نلجأ إلى المصطنع إلا حين لا يوجد بديل.</p></div>
-      <div class="step"><i>٢</i><h3>مصادر معلنة</h3><p>لكل حلقة ملف مصادر يُراجع قبل أن يُكتب سطر من التعليق.</p></div>
-      <div class="step"><i>٣</i><h3>صوت رصين</h3><p>راوٍ واحد هادئ يحمل الحجة، وتأتي الحدّة على لسان أصحابها لا الراوي.</p></div>
-      <div class="step"><i>٤</i><h3>نسبة دقيقة</h3><p>ما يرويه طرف واحد يُنسب لقائله، وما لم يثبت يبقى خارج النص حتى يُتحقق منه.</p></div>
+    <div class="ab-grid">
+      <div class="ab-t">
+        <span class="kz">عن القناة</span>
+        <h2>قناة مدّ الإعلامية</h2>
+        <p>قناة إخبارية سودانية تقدّم التقارير والتحقيقات المرئية بالعربية. نتابع تطورات الحرب والجبهات، ونتتبّع مصادر السلاح والتمويل، ونعرض الخبر في دقائق واضحة بالمقطع الحقيقي والخريطة والصوت الرصين.</p>
+        <p>هذه الصفحة واجهة القناة: تجد فيها كل ما أنتجناه، وتشاهده كاملًا في مكانه.</p>
+      </div>
+      <div class="ab-n">
+        <div><b id="c-ist">0</b><span>تحقيقًا استقصائيًا</span></div>
+        <div><b id="c-rep">0</b><span>تقريرًا إخباريًا</span></div>
+        <div><b>AR</b><span>بالعربية للجمهور السوداني</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -512,6 +536,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
     '<span class="tg">'+(w.full?w.k:'مقتطف')+'</span><span class="pb"><span>'+PLAY+'</span></span><span class="du">'+(w.full?w.len:'50 ث')+'</span></div>'+
     '<small>'+w.k+'</small><h3>'+esc(w.t)+'</h3></button>';
   }
+  $('c-ist').textContent=WORKS.filter(function(w){return w.k==='استقصائي'}).length;$('c-rep').textContent=WORKS.filter(function(w){return w.k==='تقرير'}).length;
   var grid=$('grid'),flt='all';
   function renderGrid(){
     grid.innerHTML=WORKS.map(function(w,i){return (flt==='all'||w.k===flt)?card(w,i):''}).join('');
@@ -530,10 +555,11 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
     mv.src='media/'+w.id+'.mp4';mv.poster='media/'+w.id+'.jpg';
     $('mk').textContent=w.full?w.k+' · '+w.len:'مقتطف 50 ث من '+w.k+' · الأصل '+w.orig;
     $('mt').textContent=w.t;$('md').textContent=w.d||'';
-    if(md.hidden){lastFocus=document.activeElement;md.hidden=false;document.body.style.overflow='hidden';$('mclose').focus()}
+    if(md.hidden){lastFocus=document.activeElement;md.hidden=false;document.body.style.overflow='hidden';$('mclose').focus();
+      if(innerWidth<=900&&md.requestFullscreen){try{md.requestFullscreen({navigationUI:'hide'}).catch(function(){})}catch(x){}}}
     var p=mv.play();if(p&&p.catch)p.catch(function(){});
   }
-  function closeM(){mv.pause();mv.removeAttribute('src');mv.load();md.hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+  function closeM(){if(document.fullscreenElement&&document.exitFullscreen){try{document.exitFullscreen()}catch(x){}}mv.pause();mv.removeAttribute('src');mv.load();md.hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
   document.addEventListener('click',function(e){
     var t=e.target.closest('[data-i]');if(t&&!md.contains(t)){openM(+t.dataset.i)}
   });
