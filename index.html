@@ -71,7 +71,6 @@ svg{display:block}
 @keyframes lgfade{to{opacity:1}}
 @keyframes lgcta{from{opacity:0;transform:translate(-50%,18px)}to{opacity:1;transform:translate(-50%,0)}}
 @keyframes lgpalm{to{transform:none}}
-@media(prefers-reduced-motion:reduce){.lg .sw{animation:none;fill-opacity:1;stroke-dashoffset:0}.lg .lt,.sun,.hero h1,.hero .sub,.hero .cta,.hero .palms svg{animation:none;opacity:1;transform:none}.hero .cta{transform:translateX(-50%)}.lg .shine{display:none}}
 
 
 /* حركات دائمة للمشاهد */
@@ -97,7 +96,6 @@ svg{display:block}
 .bird{animation:fly var(--bd,30s) linear var(--bl,0s) infinite}
 .bird path{transform-box:fill-box;transform-origin:center;animation:flap .75s ease-in-out infinite}
 .dust{animation:dustf var(--dd,9s) ease-in-out var(--dl2,0s) infinite;opacity:0}
-@media(prefers-reduced-motion:reduce){.sway,.fr,.moon,.halo,.cloud,.shoot,.shim,.bird,.bird path,.dust{animation:none!important}}
 
 /* 2) المشهد يتّسع (فجر على النيل) */
 .expand{height:260vh}
@@ -229,8 +227,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .chip{font-family:"Reem Kufi",Cairo,sans-serif;font-weight:700;font-size:17px;border:2px solid #14171C;background:transparent;color:#14171C;padding:6px 22px;border-radius:40px;cursor:pointer;transition:background .2s,color .2s}
 .chip:hover{background:rgba(20,23,28,.08)}
 .chip.on{background:#14171C;color:#F5B83D}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:26px}
-.wc{background:none;border:0;text-align:right;cursor:pointer;color:inherit;font:inherit;display:block;width:100%}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;max-width:1040px;margin-inline:auto}
+.wc{background:none;border:0;text-align:right;cursor:pointer;color:inherit;font:inherit;display:flex;flex-direction:column;width:100%;height:100%}
 .wc .th{position:relative;aspect-ratio:9/16;border-radius:5px;overflow:hidden;background:#000;box-shadow:0 10px 26px rgba(60,40,10,.22);transition:transform .25s,box-shadow .25s}
 .wc:hover .th{transform:translateY(-5px);box-shadow:0 18px 36px rgba(60,40,10,.3)}
 .wc .th img{width:100%;height:100%;object-fit:cover;display:block}
@@ -241,7 +239,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .wc .pb svg{width:20px;height:20px;fill:#14171C;margin-inline-end:-2px}
 .wc .tg{position:absolute;z-index:2;bottom:10px;right:10px;background:rgba(20,23,28,.8);color:#F5B83D;font-family:"Reem Kufi",sans-serif;font-weight:700;font-size:13px;padding:2px 10px;border-radius:3px}
 .wc .du{position:absolute;z-index:2;bottom:10px;left:10px;color:#fff;font-family:Cairo,sans-serif;font-weight:700;font-size:13px}
-.wc h3{font-size:18px;font-weight:900;line-height:1.45;margin-top:12px}
+.wc h3{font-size:18px;font-weight:900;line-height:1.45;margin-top:6px;height:2.9em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
 .wc small{font-family:"Reem Kufi",Cairo,sans-serif;font-weight:700;font-size:14.5px;color:var(--terra)}
 
 /* منهجنا */
@@ -305,12 +303,64 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offse
 .toast{position:fixed;bottom:30px;left:50%;transform:translate(-50%,30px);background:#14171C;color:#F5B83D;border:1px solid rgba(245,184,61,.4);padding:10px 26px;border-radius:40px;font:700 16px Cairo,sans-serif;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:300}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 footer .fo-ic{display:flex;gap:14px;justify-content:center;margin-bottom:14px}
-footer .fo-ic a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(241,233,214,.25);color:#cfc9b8;transition:transform .3s cubic-bezier(.3,1.7,.5,1),background .2s,color .2s,border-color .2s}
+footer .fo-ic a{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;border:1px solid rgba(241,233,214,.25);color:#cfc9b8;transition:transform .3s cubic-bezier(.3,1.7,.5,1),background .2s,color .2s,border-color .2s}
 footer .fo-ic a:hover{transform:translateY(-4px) scale(1.12);background:var(--gold);color:#14171C;border-color:var(--gold)}
-footer .fo-ic svg{width:20px;height:20px}
+footer .fo-ic svg{width:26px;height:26px}
+footer .fo-ic{gap:20px;margin-bottom:18px}
+footer .fo-ic a{animation:icb 3.2s ease-in-out infinite}footer .fo-ic a:nth-child(2){animation-delay:.5s}
+@keyframes icb{0%,100%{box-shadow:0 0 0 0 rgba(245,184,61,.45)}60%{box-shadow:0 0 0 12px rgba(245,184,61,0)}}
 .mshare{pointer-events:auto;margin-top:14px;background:transparent;color:#F5B83D;border:1px solid rgba(245,184,61,.5);border-radius:30px;padding:5px 20px;font:700 15px "Reem Kufi",Cairo,sans-serif;cursor:pointer;transition:background .2s,color .2s}
 .mshare:hover{background:#F5B83D;color:#14171C}
-@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.ct-ic::after{animation:none}}
+
+
+/* ===== v12 ===== */
+.pre{position:fixed;inset:0;z-index:500;background:#0B1118;display:grid;place-items:center;transition:opacity .7s .1s,visibility .7s .1s}
+.pre img{width:min(240px,50vw);animation:preb 1.4s ease-in-out infinite}
+.pre svg{position:absolute;top:0;left:0;width:100%;height:4px}.pre rect{fill:var(--gold);transition:width .8s}
+.pre.off{opacity:0;visibility:hidden}
+@keyframes preb{0%,100%{opacity:.55;transform:scale(.97)}50%{opacity:1;transform:scale(1.03)}}
+.up{position:fixed;bottom:22px;right:22px;z-index:70;width:46px;height:46px;border-radius:50%;border:0;background:var(--gold);color:#14171C;font:900 22px Cairo,sans-serif;cursor:pointer;opacity:0;transform:translateY(20px);pointer-events:none;transition:opacity .3s,transform .3s;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.up.on{opacity:1;transform:none;pointer-events:auto}.up:hover{transform:translateY(-4px)}
+/* شريط الأحدث */
+.tk{display:flex;align-items:stretch;background:#0B1118;color:#F1E9D6;border-block:2px solid var(--terra);overflow:hidden;direction:rtl}
+.tk-l{flex:none;display:flex;align-items:center;gap:10px;background:var(--terra);color:#fff;padding:0 22px;font:900 17px "Reem Kufi",Cairo,sans-serif;white-space:nowrap}
+.tk-l i{width:10px;height:10px;border-radius:50%;background:#fff;animation:live 1.2s ease-in-out infinite}
+@keyframes live{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}
+.tk-w{flex:1;overflow:hidden;direction:ltr;padding:13px 0;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tk-t{display:inline-flex;white-space:nowrap;animation:tkm 70s linear infinite;direction:rtl}
+.tk-w:hover .tk-t{animation-play-state:paused}
+.tk-t button{background:none;border:0;color:inherit;cursor:pointer;font:700 17px Cairo,sans-serif;padding:0 26px;position:relative}
+.tk-t button::after{content:"◆";position:absolute;left:-6px;color:var(--gold);font-size:10px;top:50%;transform:translateY(-50%)}
+.tk-t button:hover{color:var(--gold)}
+@keyframes tkm{from{transform:translateX(0)}to{transform:translateX(50%)}}
+/* عمل مميز */
+.feat{background:radial-gradient(900px circle at 85% 20%,rgba(201,137,43,.22),transparent 60%),#0F1C26;color:#F1E9D6;padding:90px 0}
+.feat-in{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:60px;align-items:center}
+.feat-p{position:relative;aspect-ratio:9/16;border:0;padding:0;border-radius:10px;overflow:hidden;cursor:pointer;background:#000;box-shadow:0 30px 70px rgba(0,0,0,.55),0 0 0 1px rgba(245,184,61,.25);transform:rotate(-2deg);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.feat-p:hover{transform:rotate(0) scale(1.03)}
+.feat-p img{width:100%;height:100%;object-fit:cover;display:block}
+.feat-p .pb{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(transparent 55%,rgba(0,0,0,.55))}
+.feat-p .pb span{width:74px;height:74px;border-radius:50%;background:var(--gold);display:grid;place-items:center;animation:ring2 2.4s ease-out infinite}
+.feat-p .pb svg{width:28px;height:28px;fill:#14171C;margin-inline-end:-3px}
+@keyframes ring2{0%{box-shadow:0 0 0 0 rgba(245,184,61,.6)}100%{box-shadow:0 0 0 26px rgba(245,184,61,0)}}
+.feat-t .kz{font:700 19px "Reem Kufi",Cairo,sans-serif;color:var(--gold);letter-spacing:.04em}
+.feat-t h2{font:900 clamp(30px,4.6vw,58px)/1.3 Cairo,sans-serif;margin:8px 0 14px}
+.feat-t p{font:600 clamp(16px,1.6vw,20px)/1.9 Cairo,sans-serif;color:#cfc9b8;max-width:560px}
+.feat-m{display:flex;gap:12px;margin:20px 0 26px}
+.feat-m b{font:700 14px "Reem Kufi",Cairo,sans-serif;border:1px solid rgba(245,184,61,.5);color:var(--gold);padding:3px 14px;border-radius:30px}
+.feat-b{background:var(--gold);color:#14171C;border:0;border-radius:40px;padding:12px 34px;font:900 18px Cairo,sans-serif;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.feat-b:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(245,184,61,.35)}
+/* نشرة */
+.nl{background:linear-gradient(135deg,#1F5F5B,#12302f);color:#F1E9D6;padding:80px 0}
+.nl-in{display:flex;gap:40px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.nl .kz{font:700 18px "Reem Kufi",Cairo,sans-serif;color:var(--gold)}
+.nl h2{font:900 clamp(28px,4vw,46px) Cairo,sans-serif;margin:4px 0 8px}
+.nl p{font:600 17px/1.8 Cairo,sans-serif;color:#cfe3df;max-width:520px}.nl em{opacity:.7;font-style:normal;font-size:14px}
+.nl-f{display:flex;gap:10px;flex:1;min-width:280px;max-width:520px}
+.nl-f input{flex:1;min-width:0;padding:14px 22px;border-radius:40px;border:2px solid rgba(241,233,214,.35);background:rgba(0,0,0,.2);color:#fff;font:600 16px Cairo,sans-serif}
+.nl-f input:focus{outline:none;border-color:var(--gold)}
+.nl-f button{background:var(--gold);color:#14171C;border:0;border-radius:40px;padding:0 32px;font:900 17px Cairo,sans-serif;cursor:pointer;transition:transform .2s}.nl-f button:hover{transform:scale(1.06)}
+@media(max-width:900px){.feat{padding:60px 0}.feat-in{grid-template-columns:1fr;gap:34px;justify-items:center;text-align:center}.feat-p{width:min(250px,62vw)}.feat-m{justify-content:center}.tk-l{padding:0 12px;font-size:14px}.tk-t button{font-size:15px}.up{bottom:16px;right:14px}.nl-f{max-width:none}}
 
 /* المشغّل */
 .modal{position:fixed;inset:0;z-index:100;background:rgba(10,12,16,.94);display:grid;place-items:center;padding:20px}
@@ -333,7 +383,7 @@ footer .fo-ic svg{width:20px;height:20px}
   .all{padding:80px 0 90px}.about{padding:80px 0}.contact{padding:80px 0}
   .ct-grid{grid-template-columns:1fr}.ct-a{padding:26px 20px;gap:16px}.ct-ic{width:62px;height:62px}.ct-ic svg{width:30px;height:30px}.ct-go{display:none}
   .ab-grid{grid-template-columns:1fr;gap:34px}.ab-t p{font-size:17px}.ab-n b{font-size:44px;min-width:72px}.ab-n span{font-size:18px}
-  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.wc h3{font-size:16px}
+  .grid{gap:10px}.wc h3{font-size:13px}.wc small{font-size:11.5px}.wc .pb span{width:34px;height:34px}.wc .pb svg{width:14px;height:14px}.wc .tg{font-size:10px;padding:1px 6px;bottom:6px;right:6px}.wc .du{font-size:10px;bottom:6px;left:6px}
   .modal{padding:0;background:#000}
   .mbox{position:fixed;inset:0;display:block;max-width:none;max-height:none}
   .mbox video{position:absolute;inset:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;aspect-ratio:auto;object-fit:contain;border-radius:0;background:#000}
@@ -352,10 +402,11 @@ footer .fo-ic svg{width:20px;height:20px}
   /* المعرض: أبواب ثم شريط أعمال يُسحب جانبيًا */
   .works .head{top:62px}.works .head h2{font-size:28px}.cf{--ch:min(52vh,460px)}.cf-hint{font-size:12.5px}
 }
-@media(prefers-reduced-motion:reduce){.row{opacity:1;transform:none;transition:none}}
 </style>
 </head>
 <body>
+<div class="pre" id="pre"><svg viewBox="0 0 100 4" preserveAspectRatio="none"><rect id="prebar" width="0" height="4"/></svg><img src="assets/logo.png" alt="مدّ"></div>
+<button class="up" id="up" type="button" aria-label="إلى الأعلى">↑</button>
 
 <!-- رسومات مشتركة: نخلة وهرم مروي -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -382,7 +433,7 @@ footer .fo-ic svg{width:20px;height:20px}
 </svg>
 
 <div class="pbar" id="pbar"></div>
-<div class="top"><a href="#top">مدّ</a><nav><a href="#all">الأعمال</a><a href="#series">السلاسل</a><a href="#about">عن القناة</a><a href="#contact">تواصل</a></nav></div>
+<div class="top"><a href="#top">مدّ</a><nav><a href="#all">الأعمال</a><a href="#series">السلاسل</a><a href="#about">عن القناة</a><a href="#foot">تواصل</a></nav></div>
 <div class="tab">صوت الوعي النهري</div>
 
 <!-- 1 -->
@@ -415,6 +466,7 @@ footer .fo-ic svg{width:20px;height:20px}
   <a class="cta" href="#all">شاهد أعمالنا</a>
   <div class="sub">مرّر للأسفل</div>
 </header>
+<div class="tk" id="tk" aria-label="أحدث أعمال مدّ"><span class="tk-l"><i></i>الآن على مدّ</span><div class="tk-w"><div class="tk-t" id="tkt"></div></div></div>
 <div class="band"></div>
 
 <!-- 2: فجر على النيل -->
@@ -510,6 +562,10 @@ footer .fo-ic svg{width:20px;height:20px}
 <div class="band"></div>
 
 <!-- كل الأعمال -->
+<section class="feat" id="feat"><div class="wrap"><div class="feat-in">
+  <button class="feat-p" id="featp" type="button" aria-label="تشغيل العمل المميز"><img id="feati" alt="" width="405" height="720"><span class="pb"><span></span></span></button>
+  <div class="feat-t"><span class="kz">العمل المميّز</span><h2 id="featt"></h2><p id="featd"></p><div class="feat-m"><b id="featk"></b><b id="featl"></b></div><button class="feat-b" id="featb" type="button">شاهد الآن ←</button></div>
+</div></div></section>
 <section class="all" id="all">
   <div class="wrap">
     <div class="sec-h"><span class="kz">الأرشيف المرئي</span><h2>كل الأعمال</h2><p>اختر عملًا لتشغيله كاملًا.</p></div>
@@ -555,30 +611,6 @@ footer .fo-ic svg{width:20px;height:20px}
   </div>
 </section>
 
-<!-- تواصل -->
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="sec-h light rv"><span class="kz">تواصل</span><h2>تواصل مع مدّ</h2><p>للتعاون أو إرسال مادة أو الاستفسار، راسلنا على البريد أو تابعنا على فيسبوك.</p></div>
-    <div class="ct-grid">
-      <div class="ct rv" style="--ac:#F5B83D">
-        <a class="ct-a" href="mailto:madd.rasexite@gmail.com" aria-label="مراسلة البريد الإلكتروني">
-          <span class="ct-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.2L20.5 7"/></svg></span>
-          <span class="ct-t"><small>البريد الإلكتروني</small><b dir="ltr">madd.rasexite@gmail.com</b></span>
-          <span class="ct-go">←</span>
-        </a>
-        <button class="ct-copy" id="ctcopy" type="button">نسخ</button>
-      </div>
-      <div class="ct rv" style="--ac:#1877F2;--i:1">
-        <a class="ct-a" href="https://www.facebook.com/profile.php?id=61596986460239" target="_blank" rel="noopener" aria-label="صفحة مدّ على فيسبوك">
-          <span class="ct-ic fb"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></span>
-          <span class="ct-t"><small>فيسبوك</small><b>صفحة مدّ الإعلامية</b></span>
-          <span class="ct-go">←</span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- مشغّل -->
 <div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="مشغّل الفيديو">
   <button class="mx" id="mclose" aria-label="إغلاق">✕</button>
@@ -614,10 +646,14 @@ footer .fo-ic svg{width:20px;height:20px}
     <img src="assets/logo.png" alt="مدّ">
   </div>
 </section>
-<footer>
+<section class="nl" id="nl"><div class="wrap"><div class="nl-in">
+  <div><span class="kz">نشرة مدّ</span><h2>لا يفوتك جديد</h2><p>اشترك ليصلك جديد التقارير والتحقيقات أول بأول. <em>(نموذج تجريبي للتصميم)</em></p></div>
+  <form class="nl-f" id="nlf"><input type="email" id="nle" required placeholder="بريدك الإلكتروني" dir="ltr" aria-label="بريدك الإلكتروني"><button type="submit">اشترك</button></form>
+</div></div></section>
+<footer id="foot">
   <div class="fo-ic">
-    <a href="mailto:madd.rasexite@gmail.com" aria-label="البريد الإلكتروني"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.2L20.5 7"/></svg></a>
-    <a href="https://www.facebook.com/profile.php?id=61596986460239" target="_blank" rel="noopener" aria-label="فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
+    <a href="mailto:madd.rasexite@gmail.com" aria-label="البريد الإلكتروني" title="madd.rasexite@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6.2L20.5 7"/></svg></a>
+    <a href="https://www.facebook.com/profile.php?id=61596986460239" target="_blank" rel="noopener" aria-label="فيسبوك" title="فيسبوك"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.3v7A10 10 0 0 0 22 12z"/></svg></a>
   </div>
   © مدّ الإعلامية
 </footer>
@@ -628,7 +664,7 @@ footer .fo-ic svg{width:20px;height:20px}
   var $=function(i){return document.getElementById(i)};
   var clamp=function(x){return Math.max(0,Math.min(1,x))};
   var ease=function(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2};
-  var vh=innerHeight,wide=innerWidth>900,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var vh=innerHeight,wide=innerWidth>900,reduce=false;
   function prog(el){var r=el.getBoundingClientRect();return clamp(-r.top/(r.height-vh))}
   /* نجوم */
   var st=$('stars'),NS='http://www.w3.org/2000/svg',seed=7;
@@ -782,12 +818,11 @@ footer .fo-ic svg{width:20px;height:20px}
     if(navigator.clipboard&&navigator.clipboard.writeText){return navigator.clipboard.writeText(t)}
     return new Promise(function(res,rej){try{var a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();res()}catch(e){rej(e)}})
   }
-  $('ctcopy').addEventListener('click',function(){copyText('madd.rasexite@gmail.com').then(function(){toast('تم نسخ البريد الإلكتروني')},function(){toast('تعذّر النسخ')})});
   $('mshare').addEventListener('click',function(){copyText(location.origin+location.pathname+'#'+WORKS[cur].id).then(function(){toast('تم نسخ رابط العمل')},function(){toast('تعذّر النسخ')})});
   var hh=location.hash.slice(1);if(hh){var wi0=WORKS.findIndex(function(w){return w.id===hh});if(wi0>=0)setTimeout(function(){openM(wi0)},500)}
   /* ظهور تدريجي + عدّاد */
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});
-  document.querySelectorAll('.sec-h,.ab-t,.ab-n div,.tools,.ct').forEach(function(el,i){if(!el.classList.contains('rv')){el.classList.add('rv')}io.observe(el)});
+  document.querySelectorAll('.sec-h,.ab-t,.ab-n div,.tools,.feat-in,.nl-in').forEach(function(el,i){if(!el.classList.contains('rv')){el.classList.add('rv')}io.observe(el)});
   function countUp(el){var n=+el.textContent,t0=null;if(!n||reduce)return;function st(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)}el.textContent=0;requestAnimationFrame(st)}
   var cio=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){countUp($('c-ist'));countUp($('c-rep'));cio.disconnect()}})},{threshold:.4});cio.observe($('about'));
   /* ميل ثلاثي الأبعاد لبطاقات الأعمال + توهّج متتبّع للمؤشر */
@@ -795,7 +830,24 @@ footer .fo-ic svg{width:20px;height:20px}
     grid.addEventListener('mousemove',function(e){var th=e.target.closest('.th');if(!th)return;var r=th.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;th.style.transform='perspective(700px) rotateY('+(x*-12)+'deg) rotateX('+(y*12)+'deg) translateY(-5px)'});
     grid.addEventListener('mouseout',function(e){var th=e.target.closest('.th');if(th)th.style.transform=''});
   }
-  document.querySelectorAll('.ct').forEach(function(c){c.addEventListener('mousemove',function(e){var r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')})});
+
+  /* v12: شريط الأحدث، العمل المميز، النشرة، الأعلى، التحميل */
+  (function(){
+    var tk=WORKS.map(function(w,i){return '<button type="button" data-tk="'+i+'">'+esc(w.t)+'</button>'}).join('');
+    $('tkt').innerHTML=tk+tk;
+    $('tkt').addEventListener('click',function(e){var b=e.target.closest('[data-tk]');if(b)openM(+b.dataset.tk)});
+    var f=WORKS[0];$('feati').src='media/'+f.id+'.jpg';$('featt').textContent=f.t;$('featd').textContent=f.d||'';$('featk').textContent=f.k;$('featl').textContent=f.len;
+    document.querySelector('#featp .pb span').innerHTML=PLAY;
+    $('featp').onclick=$('featb').onclick=function(){openM(0)};
+    $('nlf').addEventListener('submit',function(e){e.preventDefault();try{localStorage.setItem('madd_nl',$('nle').value)}catch(x){}$('nle').value='';toast('شكرًا لاشتراكك (نموذج تجريبي)')});
+    var up=$('up');up.onclick=function(){scrollTo({top:0,behavior:'smooth'})};
+    addEventListener('scroll',function(){up.classList.toggle('on',scrollY>innerHeight*1.2)},{passive:true});
+    addEventListener('keydown',function(e){if(e.key==='/'&&document.activeElement.tagName!=='INPUT'){e.preventDefault();var q=$('q');q.scrollIntoView({block:'center'});q.focus()}});
+    var pre=$('pre');$('prebar').setAttribute('width','100');
+    function hide(){pre.classList.add('off')}
+    if(document.readyState==='complete')setTimeout(hide,500);else addEventListener('load',function(){setTimeout(hide,500)});
+    setTimeout(hide,3500);
+  })();
 })();
 </script>
 </body>
